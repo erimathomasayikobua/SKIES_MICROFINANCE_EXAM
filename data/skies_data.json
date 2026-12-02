@@ -1,0 +1,26 @@
+{
+  "customers": [],
+  "employees": [
+    {
+      "person_id": "EMP001",
+      "name": "System Administrator",
+      "role": "administrator",
+      "employee_number": "ADM001"
+    }
+  ],
+  "users": [
+    {
+      "username": "rimtela",
+      "owner_id": "EMP001",
+      "role": "administrator",
+      "salt": "6ce0c8f7d25a45cc7920c5bceaf18525",
+      "password_hash": "1d02bcdf3a6919361d11e80173cbd96b9704907d327ac47d6cb9e6c5d18536d6",
+      "failed_attempts": 0,
+      "locked": false,
+      "active": true
+    }
+  ],
+  "savings_accounts": [],
+  "loans": [],
+  "transactions": []
+}
