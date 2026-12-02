@@ -1,7 +1,7 @@
 #ERIMA THOMAS AYIKOBUA M23B13/032 B20870
 #NINSIIMA KEVIN S25B13/046 B34759
 #OGENRWOTH SEDRIC S25B13/048 B34761
-#
+#ZAMBA PHILIP S25B13/075 B34960
 #
 #
 
@@ -376,3 +376,181 @@ def _persist(self):
         interest = loan.accrue_monthly_interest()
         self._persist()
         return interest
+        def repay(self, amount):
+        amount = Decimal(str(amount)).quantize(CENT)
+        if self.status != LoanStatus.ACTIVE:
+            raise ValueError("Only active loans accept repayments.")
+        if amount <= 0:
+            raise ValueError("Repayment must be positive.")
+        if amount > self.outstanding:
+            raise ValueError("Repayment exceeds total outstanding balance.")
+
+        interest_paid = min(amount, self.accrued_interest)
+        self.accrued_interest -= interest_paid
+        principal_paid = amount - interest_paid
+        self.principal_outstanding -= principal_paid
+
+        self.repayments.append({
+            "amount": str(amount),
+            "interest_paid": str(interest_paid),
+            "principal_paid": str(principal_paid),
+            "date": datetime.now().isoformat(timespec="seconds"),
+        })
+
+        if self.outstanding == Decimal("0.00"):
+            self.status = LoanStatus.CLEARED
+
+        return self.outstanding
+
+    def to_dict(self):
+        return {
+            "loan_id": self.loan_id,
+            "customer_id": self.customer_id,
+            "principal": str(self.principal),
+            "annual_rate": str(self.annual_rate),
+            "term_months": self.term_months,
+            "status": self.status.value,
+            "principal_outstanding": str(self.principal_outstanding),
+            "accrued_interest": str(self.accrued_interest),
+            "repayments": self.repayments,
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            data["loan_id"], data["customer_id"], data["principal"],
+            data["annual_rate"], data["term_months"], data.get("status", "PENDING"),
+            data.get("principal_outstanding"), data.get("accrued_interest", "0"),
+            data.get("repayments", [])
+        )
+''',
+"models/transaction.py": r'''
+from abc import ABC, abstractmethod
+from datetime import datetime
+from decimal import Decimal
+
+
+class Transaction(ABC):
+    def __init__(self, transaction_id, account_number, amount):
+        self.transaction_id = str(transaction_id)
+        self.account_number = str(account_number)
+        self.amount = Decimal(str(amount)).quantize(Decimal("0.01"))
+        if self.amount <= 0:
+            raise ValueError("Transaction amount must be positive.")
+        self.created_at = datetime.now().isoformat(timespec="seconds")
+
+    @abstractmethod
+    def process(self, account):
+        raise NotImplementedError
+
+
+class Deposit(Transaction):
+    def process(self, account):
+        return account.deposit(self.amount)
+
+
+class Withdrawal(Transaction):
+    def process(self, account):
+        return account.withdraw(self.amount)
+''',
+"services/storage.py": r'''
+import json
+import os
+from pathlib import Path
+
+
+EMPTY_DATA = {
+    "customers": [],
+    "employees": [],
+    "users": [],
+    "savings_accounts": [],
+    "loans": [],
+    "transactions": [],
+}
+
+
+class JsonStorage:
+    def __init__(self, path="data/skies_data.json"):
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+
+    def load(self):
+        if not self.path.exists():
+            return {key: [] for key in EMPTY_DATA}
+        with self.path.open("r", encoding="utf-8") as file:
+            data = json.load(file)
+        for key in EMPTY_DATA:
+            data.setdefault(key, [])
+        return data
+
+    def save(self, data):
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        temporary_path = self.path.with_suffix(self.path.suffix + ".tmp")
+        with temporary_path.open("w", encoding="utf-8") as file:
+            json.dump(data, file, indent=2)
+            file.flush()
+            os.fsync(file.fileno())
+        temporary_path.replace(self.path)
+''',
+"services/microfinance_service.py": r'''
+from decimal import Decimal
+
+from models.customer import Customer
+from models.employee import Admin, Cashier, Employee, LoanOfficer
+from models.loan import Loan
+from models.savings_account import SavingsAccount
+from models.transaction import Deposit, Withdrawal
+from models.user_account import UserAccount
+
+
+EMPLOYEE_TYPES = {
+    "admin": Admin,
+    "loan_officer": LoanOfficer,
+    "cashier": Cashier,
+    "employee": Employee,
+}
+
+
+class SkiesMicrofinance:
+    def __init__(self, storage):
+        self.storage = storage
+        self.data = storage.load()
+        self.customers = {}
+        self.employees = {}
+        self.users = {}
+        self.savings = {}
+        self.loans = {}
+        self._restore()
+
+    def _restore(self):
+        for row in self.data.get("customers", []):
+            customer = Customer(
+                row["person_id"], row["name"], row["phone"],
+                row.get("email", ""), row.get("national_id", ""),
+                row.get("active", True)
+            )
+            self.customers[customer.person_id] = customer
+
+        for row in self.data.get("employees", []):
+            role = row.get("role", "employee").lower()
+            employee_class = EMPLOYEE_TYPES.get(role, Employee)
+            employee = employee_class(
+                row["person_id"], row["name"], row["phone"],
+                row.get("email", ""), row["employee_number"]
+            )
+            self.employees[employee.person_id] = employee
+
+        for row in self.data.get("users", []):
+            user = UserAccount.from_dict(row)
+            self.users[user.username] = user
+
+        for row in self.data.get("savings_accounts", []):
+            account = SavingsAccount(
+                row["account_number"], row["customer_id"],
+                row.get("balance", "0"), row.get("active", True)
+            )
+            self.savings[account.account_number] = account
+
+        for row in self.data.get("loans", []):
+            loan = Loan.from_dict(row)
+            self.loans[loan.loan_id] = loan
