@@ -1,0 +1,373 @@
+<mxfile host="Electron">
+  <diagram name="Bank Class Diagram" id="bankuml">
+    <mxGraphModel dx="1585" dy="1037" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="950" pageHeight="1650" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Person" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Person" vertex="1">
+          <mxGeometry height="194" width="170" x="50" y="5" as="geometry" />
+        </mxCell>
+        <mxCell id="Person_a" parent="Person" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-person_id: str&lt;br&gt;-full_name: str&lt;br&gt;-phone_number: str&lt;br&gt;-email: str" vertex="1">
+          <mxGeometry height="80" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Person_l" parent="Person" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="170" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="Person_m" parent="Person" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+get_details()&lt;br&gt;+update_name()&lt;br&gt;+update_phone()&lt;br&gt;+update_email()" vertex="1">
+          <mxGeometry height="80" width="170" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Employee" vertex="1">
+          <mxGeometry height="140" width="170" x="412" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_a" parent="Employee" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-employee_id: str&lt;br&gt;-department: str&lt;br&gt;-employment_date: date" vertex="1">
+          <mxGeometry height="62" width="170" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_l" parent="Employee" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="170" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="Employee_m" parent="Employee" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+perform_duty()&lt;br&gt;+get_employee_details()" vertex="1">
+          <mxGeometry height="44" width="170" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="UserAccount" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="UserAccount" vertex="1">
+          <mxGeometry height="230" width="160" x="5" y="442" as="geometry" />
+        </mxCell>
+        <mxCell id="UserAccount_a" parent="UserAccount" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-user_id: str&lt;br&gt;-username: str&lt;br&gt;-password_hash: str&lt;br&gt;-role: str&lt;br&gt;-account_status: str" vertex="1">
+          <mxGeometry height="98" width="160" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="UserAccount_l" parent="UserAccount" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="160" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="UserAccount_m" parent="UserAccount" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+login()&lt;br&gt;+logout()&lt;br&gt;+change_password()&lt;br&gt;+lock_account()&lt;br&gt;+unlock_account()" vertex="1">
+          <mxGeometry height="98" width="160" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="Customer" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Customer" vertex="1">
+          <mxGeometry height="194" width="165" x="190" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="Customer_a" parent="Customer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-customer_id: str&lt;br&gt;-national_id: str&lt;br&gt;-address: str&lt;br&gt;-registration_date: date" vertex="1">
+          <mxGeometry height="80" width="165" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Customer_l" parent="Customer" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="165" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="Customer_m" parent="Customer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+register()&lt;br&gt;+apply_for_loan()&lt;br&gt;+view_accounts()&lt;br&gt;+view_loan_status()" vertex="1">
+          <mxGeometry height="80" width="165" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="Cashier" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Cashier" vertex="1">
+          <mxGeometry height="122" width="150" x="381" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="Cashier_a" parent="Cashier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-cashier_id: str" vertex="1">
+          <mxGeometry height="26" width="150" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Cashier_l" parent="Cashier" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="150" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="Cashier_m" parent="Cashier" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+process_deposit()&lt;br&gt;+process_withdrawal()&lt;br&gt;+process_repayment()" vertex="1">
+          <mxGeometry height="62" width="150" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="LoanOfficer" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="LoanOfficer" vertex="1">
+          <mxGeometry height="122" width="160" x="557" y="512" as="geometry" />
+        </mxCell>
+        <mxCell id="LoanOfficer_a" parent="LoanOfficer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-officer_id: str" vertex="1">
+          <mxGeometry height="26" width="160" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="LoanOfficer_l" parent="LoanOfficer" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="160" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="LoanOfficer_m" parent="LoanOfficer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+review_application()&lt;br&gt;+approve_loan()&lt;br&gt;+reject_loan()" vertex="1">
+          <mxGeometry height="62" width="160" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Admin" vertex="1">
+          <mxGeometry height="122" width="155" x="742" y="442" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin_a" parent="Admin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-admin_level: str" vertex="1">
+          <mxGeometry height="26" width="155" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin_l" parent="Admin" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="155" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="Admin_m" parent="Admin" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+create_user()&lt;br&gt;+manage_roles()&lt;br&gt;+manage_employees()" vertex="1">
+          <mxGeometry height="62" width="155" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="SavingsAccount" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="SavingsAccount" vertex="1">
+          <mxGeometry height="230" width="175" x="143" y="768" as="geometry" />
+        </mxCell>
+        <mxCell id="SavingsAccount_a" parent="SavingsAccount" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-account_number: str&lt;br&gt;-balance: float&lt;br&gt;-account_type: str&lt;br&gt;-date_opened: date&lt;br&gt;-account_status: str" vertex="1">
+          <mxGeometry height="98" width="175" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="SavingsAccount_l" parent="SavingsAccount" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="175" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="SavingsAccount_m" parent="SavingsAccount" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+deposit()&lt;br&gt;+withdraw()&lt;br&gt;+get_balance()&lt;br&gt;+get_account_details()&lt;br&gt;+close_account()" vertex="1">
+          <mxGeometry height="98" width="175" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="LoanApplication" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="LoanApplication" vertex="1">
+          <mxGeometry height="230" width="190" x="417" y="768" as="geometry" />
+        </mxCell>
+        <mxCell id="LoanApplication_a" parent="LoanApplication" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-application_id: str&lt;br&gt;-requested_amount: float&lt;br&gt;-application_date: date&lt;br&gt;-purpose: str&lt;br&gt;-application_status: str" vertex="1">
+          <mxGeometry height="98" width="190" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="LoanApplication_l" parent="LoanApplication" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="190" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="LoanApplication_m" parent="LoanApplication" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+submit_application()&lt;br&gt;+check_status()&lt;br&gt;+approve()&lt;br&gt;+reject()&lt;br&gt;+cancel_application()" vertex="1">
+          <mxGeometry height="98" width="190" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="Loan" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Loan" vertex="1">
+          <mxGeometry height="248" width="160" x="433" y="1080" as="geometry" />
+        </mxCell>
+        <mxCell id="Loan_a" parent="Loan" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-loan_id: str&lt;br&gt;-principal_amount: float&lt;br&gt;-interest_rate: float&lt;br&gt;-loan_term: int&lt;br&gt;-remaining_balance: float&lt;br&gt;-loan_status: str" vertex="1">
+          <mxGeometry height="116" width="160" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Loan_l" parent="Loan" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="160" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="Loan_m" parent="Loan" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+disburse()&lt;br&gt;+calculate_interest()&lt;br&gt;+calculate_balance()&lt;br&gt;+record_repayment()&lt;br&gt;+get_loan_details()" vertex="1">
+          <mxGeometry height="98" width="160" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="TransactionHistory" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="TransactionHistory" vertex="1">
+          <mxGeometry height="122" width="195" x="133" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="TransactionHistory_a" parent="TransactionHistory" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-transactions: list" vertex="1">
+          <mxGeometry height="26" width="195" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="TransactionHistory_l" parent="TransactionHistory" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="195" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="TransactionHistory_m" parent="TransactionHistory" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+add_transaction()&lt;br&gt;+get_history()&lt;br&gt;+get_transaction_count()" vertex="1">
+          <mxGeometry height="62" width="195" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="Transaction" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Transaction" vertex="1">
+          <mxGeometry height="176" width="190" x="137" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="Transaction_a" parent="Transaction" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="-transaction_id: str&lt;br&gt;-transaction_type: str&lt;br&gt;-amount: float&lt;br&gt;-transaction_date: datetime&lt;br&gt;-description: str" vertex="1">
+          <mxGeometry height="98" width="190" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="Transaction_l" parent="Transaction" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="190" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="Transaction_m" parent="Transaction" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+record_transaction()&lt;br&gt;+get_transaction_details()" vertex="1">
+          <mxGeometry height="44" width="190" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="InterestCalculator" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="InterestCalculator" vertex="1">
+          <mxGeometry height="122" width="210" x="407" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="InterestCalculator_a" parent="InterestCalculator" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="26" width="210" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="InterestCalculator_l" parent="InterestCalculator" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="210" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="InterestCalculator_m" parent="InterestCalculator" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+calculate_interest()&lt;br&gt;+calculate_total_repayment()&lt;br&gt;+calculate_installment()" vertex="1">
+          <mxGeometry height="62" width="210" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="Customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="Person">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="272" y="235" />
+              <mxPoint x="117" y="235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="Employee" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.74;entryY=1;" target="Person">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="497" y="220" />
+              <mxPoint x="176" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="Cashier" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.3;entryY=1;" target="Employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="LoanOfficer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="Employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="Admin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.7;entryY=1;" target="Employee">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="Person" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;endArrow=none;exitX=0.2;exitY=1;entryX=0.5;entryY=0;" target="UserAccount">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6_t" connectable="0" parent="e6" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;fontSize=11;" value="owns" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6_s" connectable="0" parent="e6" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=left;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6_e" connectable="0" parent="e6" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=right;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="Customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;startArrow=diamondThin;startFill=0;endArrow=none;exitX=0.25;exitY=1;entryX=0.5;entryY=0;" target="SavingsAccount">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7_t" connectable="0" parent="e7" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;fontSize=11;" value="owns" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7_s" connectable="0" parent="e7" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=left;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7_e" connectable="0" parent="e7" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=right;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="Customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;endArrow=none;exitX=0.75;exitY=1;entryX=0.4;entryY=0;" target="LoanApplication">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8_t" connectable="0" parent="e8" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;fontSize=11;" value="submits" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8_s" connectable="0" parent="e8" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=left;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8_e" connectable="0" parent="e8" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=right;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="Customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;endArrow=none;exitX=0.5;exitY=1;entryX=0.25;entryY=0;" target="Loan">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="272" y="720" />
+              <mxPoint x="368" y="720" />
+              <mxPoint x="368" y="1066" />
+              <mxPoint x="473" y="1066" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9_t" connectable="0" parent="e9" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;fontSize=11;" value="borrows" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9_s" connectable="0" parent="e9" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=left;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9_e" connectable="0" parent="e9" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=right;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="LoanOfficer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;endArrow=none;exitX=0.35;exitY=1;entryX=0.65;entryY=0;" target="LoanApplication">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10_t" connectable="0" parent="e10" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;fontSize=11;" value="reviews" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10_s" connectable="0" parent="e10" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=left;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10_e" connectable="0" parent="e10" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=right;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="LoanOfficer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;endArrow=none;exitX=0.65;exitY=1;entryX=0.75;entryY=0;" target="Loan">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="661" y="1066" />
+              <mxPoint x="553" y="1066" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11_t" connectable="0" parent="e11" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;fontSize=11;" value="processes" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11_s" connectable="0" parent="e11" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=left;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11_e" connectable="0" parent="e11" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=right;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="LoanApplication" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Loan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12_t" connectable="0" parent="e12" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;fontSize=11;" value="results_in" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12_s" connectable="0" parent="e12" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=left;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12_e" connectable="0" parent="e12" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=right;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="SavingsAccount" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;startArrow=diamondThin;startFill=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="TransactionHistory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13_t" connectable="0" parent="e13" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;fontSize=11;" value="contains" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13_s" connectable="0" parent="e13" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=left;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13_e" connectable="0" parent="e13" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=right;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="TransactionHistory" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;startArrow=diamondThin;startFill=1;endArrow=none;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="Transaction">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14_t" connectable="0" parent="e14" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;fontSize=11;" value="records" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14_s" connectable="0" parent="e14" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=left;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14_e" connectable="0" parent="e14" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;align=right;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.85" as="geometry">
+            <mxPoint x="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="Loan" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endSize=12;startSize=14;endArrow=open;endFill=0;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="InterestCalculator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15_t" connectable="0" parent="e15" style="edgeLabel;html=1;resizable=0;points=[];fontSize=10;fontSize=11;" value="uses" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
