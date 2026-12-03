@@ -759,3 +759,174 @@ class SkiesMicrofinance:
         for row in self.data.get("loans", []):
             loan = Loan.from_dict(row)
             self.loans[loan.loan_id] = loan
+
+
+def main():
+    app = SkiesMicrofinance(JsonStorage())
+    setup_first_admin(app)
+
+    while True:
+        print("\n=== SKIES MICROFINANCE MANAGEMENT SYSTEM ===")
+        print("1 Login")
+        print("2 Register customer")
+        print("0 Exit")
+        choice = input("Select: ").strip()
+
+        if choice == "0":
+            print("Thank you for using Skies Microfinance.")
+            break
+        if choice == "2":
+            try:
+                customer_id = input("Customer ID: ").strip()
+                name = input("Full name: ").strip()
+                phone = input("Phone: ").strip()
+                email = input("Email (optional): ").strip()
+                national_id = input("National ID (optional): ").strip()
+                username = input("Username: ").strip()
+                password = getpass("Password (at least 8 characters): ")
+                app.register_customer(
+                    customer_id, name, phone, username, password, email, national_id
+                )
+                print("Customer registered successfully.")
+            except (ValueError, KeyError) as error:
+                print("Error:", error)
+            continue
+        if choice == "1":
+            username = input("Username: ").strip()
+            password = getpass("Password: ")
+            user = app.login(username, password)
+            if user is None:
+                print("Login failed. Check credentials or account lock status.")
+                continue
+            print(f"Welcome, {user.username} [{user.role}]")
+            if user.role in ("admin", "administrator"):
+                admin_menu(app, user)
+            elif user.role == "customer":
+                customer_menu(app, user)
+            else:
+                staff_menu(app, user)
+
+
+if __name__ == "__main__":
+    main()
+''',
+"tests/test_microfinance.py": r'''
+import tempfile
+import unittest
+from decimal import Decimal
+
+from models.customer import Customer
+from models.employee import Admin
+from models.loan import Loan, LoanStatus
+from models.savings_account import SavingsAccount
+from services.microfinance_service import SkiesMicrofinance
+from services.storage import JsonStorage
+
+
+class SkiesTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.path = self.temp.name + "/data.json"
+        self.app = SkiesMicrofinance(JsonStorage(self.path))
+        self.app.register_customer(
+            "C001", "Test Customer", "0700000000", "tester", "secret123"
+        )
+        self.customer_user = self.app.users["tester"]
+        self.admin = Admin("E001", "Administrator", "0701000000", "admin@example.com", "A001")
+        self.admin_user = self.app.create_employee_user(
+            self.admin, "rootadmin", "AdminPass123"
+        )
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def test_customer_inheritance(self):
+        customer = Customer("C2", "Name", "0700")
+        self.assertEqual(customer.get_role(), "Customer")
+
+    def test_three_attempt_lockout_and_admin_unlock(self):
+        for _ in range(3):
+            self.assertIsNone(self.app.login("tester", "wrong-password"))
+        self.assertTrue(self.app.users["tester"].locked)
+        self.app.unlock_user("tester", self.admin_user)
+        self.assertFalse(self.app.users["tester"].locked)
+        self.assertIsNotNone(self.app.login("tester", "secret123"))
+
+    def test_customer_can_only_access_own_account(self):
+        self.app.open_savings_account("S001", "C001", 100, self.customer_user)
+        self.app.register_customer("C002", "Other Customer", "0702000000",
+                                   "other", "otherpass123")
+        self.app.open_savings_account("S002", "C002", 100, self.app.users["other"])
+        with self.assertRaises(PermissionError):
+            self.app.transact("S002", "withdrawal", 10, self.customer_user)
+
+    def test_savings_and_persistence(self):
+        self.app.open_savings_account("S001", "C001", 100, self.customer_user)
+        self.assertEqual(
+            self.app.transact("S001", "deposit", 50, self.customer_user),
+            Decimal("150.00")
+        )
+        restored = SkiesMicrofinance(JsonStorage(self.path))
+        self.assertEqual(restored.savings["S001"].balance, Decimal("150.00"))
+        self.assertIn("C001", restored.customers)
+        self.assertIn("tester", restored.users)
+
+    def test_invalid_transaction_type(self):
+        self.app.open_savings_account("S001", "C001", 100, self.customer_user)
+        with self.assertRaises(ValueError):
+            self.app.transact("S001", "transfer", 10, self.customer_user)
+
+    def test_loan_reducing_balance_interest(self):
+        loan = Loan("L001", "C001", 100000, 12, 12)
+        loan.approve()
+        loan.disburse()
+        interest = loan.accrue_monthly_interest()
+        self.assertEqual(interest, Decimal("1000.00"))
+        loan.repay(loan.monthly_installment())
+        self.assertLess(loan.principal_outstanding, Decimal("100000.00"))
+        self.assertEqual(loan.status, LoanStatus.ACTIVE)
+
+    def test_loan_lifecycle(self):
+        loan = Loan("L002", "C001", 1000, 0, 1)
+        loan.approve()
+        loan.disburse()
+        loan.repay(1000)
+        self.assertEqual(loan.status, LoanStatus.CLEARED)
+
+    def test_invalid_opening_balance(self):
+        with self.assertRaises(ValueError):
+            SavingsAccount("S", "C", -1)
+
+
+if __name__ == "__main__":
+    unittest.main()
+''',
+}
+
+for rel, content in files.items():
+    path = root / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(textwrap.dedent(content).lstrip(), encoding="utf-8")
+
+for folder in ["models", "services", "tests"]:
+    (root / folder / "__init__.py").write_text("", encoding="utf-8")
+
+# Execute tests from project root
+import subprocess, sys
+proc = subprocess.run(
+    [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
+    cwd=root, capture_output=True, text=True
+)
+(root / "TEST_RESULTS.txt").write_text(proc.stdout + proc.stderr, encoding="utf-8")
+
+zip_path = Path("/mnt/data/Skies_Microfinance_Corrected.zip")
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as archive:
+    for path in root.rglob("*"):
+        if path.is_file():
+            archive.write(path, path.relative_to(root.parent))
+
+print("Project folder:", root)
+print("ZIP:", zip_path)
+print("Test exit code:", proc.returncode)
+print(proc.stdout)
+print(proc.stderr)
