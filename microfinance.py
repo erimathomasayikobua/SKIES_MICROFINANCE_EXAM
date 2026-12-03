@@ -376,6 +376,211 @@ def _persist(self):
         interest = loan.accrue_monthly_interest()
         self._persist()
         return interest
+    def repay_loan(self, loan_id, amount, user):
+        self._require_role(user, "customer", "admin", "administrator", "cashier")
+        loan = self.loans.get(loan_id)
+        if loan is None:
+            raise ValueError("Loan does not exist.")
+        if user.role == "customer" and loan.customer_id != user.owner_id:
+            raise PermissionError("You cannot repay another customer's loan.")
+        balance = loan.repay(amount)
+        self._persist()
+        return balance
+
+    def get_customer_loans(self, customer_id, user):
+        self._require_role(user, "customer", "admin", "administrator", "loan_officer", "cashier")
+        if user.role == "customer" and user.owner_id != customer_id:
+            raise PermissionError("You cannot view another customer's loans.")
+        return [loan for loan in self.loans.values() if loan.customer_id == customer_id]
+
+    def deactivate_customer(self, customer_id, admin_user):
+        self._require_role(admin_user, "admin", "administrator")
+        customer = self.customers.get(customer_id)
+        if customer is None:
+            raise ValueError("Customer does not exist.")
+        customer.deactivate()
+        self._persist()
+''',
+"main.py": r'''
+from getpass import getpass
+from decimal import Decimal
+
+from models.employee import Admin, Cashier, LoanOfficer
+from services.storage import JsonStorage
+from services.microfinance_service import SkiesMicrofinance
+
+
+def money(value):
+    return f"UGX {Decimal(str(value)):,.2f}"
+
+
+def setup_first_admin(app):
+    if any(u.role in ("admin", "administrator") for u in app.users.values()):
+        return
+
+    print("\nNo administrator account exists. Create the first administrator.")
+    employee_id = input("Administrator employee ID: ").strip()
+    name = input("Full name: ").strip()
+    phone = input("Phone: ").strip()
+    email = input("Email: ").strip()
+    employee_number = input("Employee number: ").strip()
+    username = input("Admin username: ").strip()
+    password = getpass("Admin password (at least 8 characters): ")
+    confirm = getpass("Confirm password: ")
+    if password != confirm:
+        print("Passwords do not match. Run the program again to retry setup.")
+        raise SystemExit(1)
+    admin = Admin(employee_id, name, phone, email, employee_number)
+    app.create_employee_user(admin, username, password)
+    print("Administrator account created successfully.")
+
+
+def customer_menu(app, user):
+    while True:
+        print("\nCUSTOMER MENU")
+        print("1 Open savings account")
+        print("2 Deposit")
+        print("3 Withdraw")
+        print("4 Apply for loan")
+        print("5 View savings accounts")
+        print("6 View loans")
+        print("7 Repay loan")
+        print("0 Logout")
+        choice = input("Select: ").strip()
+        try:
+            if choice == "0":
+                return
+            if choice == "1":
+                account_no = input("New account number: ").strip()
+                opening = input("Opening balance (UGX): ").strip() or "0"
+                account = app.open_savings_account(account_no, user.owner_id, opening, user)
+                print("Account opened. Balance:", money(account.balance))
+            elif choice in ("2", "3"):
+                account_no = input("Your account number: ").strip()
+                amount = input("Amount (UGX): ").strip()
+                kind = "deposit" if choice == "2" else "withdrawal"
+                balance = app.transact(account_no, kind, amount, user)
+                print("Transaction successful. New balance:", money(balance))
+            elif choice == "4":
+                loan_id = input("Loan ID: ").strip()
+                principal = input("Principal (UGX): ").strip()
+                rate = input("Annual interest rate (%): ").strip()
+                months = input("Term in months: ").strip()
+                loan = app.apply_for_loan(loan_id, user.owner_id, principal, rate, months, user)
+                print("Application submitted. Estimated monthly instalment:",
+                      money(loan.monthly_installment()))
+            elif choice == "5":
+                accounts = app.get_customer_accounts(user.owner_id, user)
+                for account in accounts:
+                    print(account.account_number, money(account.balance),
+                          "ACTIVE" if account.active else "CLOSED")
+                if not accounts:
+                    print("No savings accounts found.")
+            elif choice == "6":
+                loans = app.get_customer_loans(user.owner_id, user)
+                for loan in loans:
+                    print(loan.loan_id, loan.status.value, money(loan.outstanding))
+                if not loans:
+                    print("No loans found.")
+            elif choice == "7":
+                loan_id = input("Loan ID: ").strip()
+                amount = input("Repayment amount (UGX): ").strip()
+                balance = app.repay_loan(loan_id, amount, user)
+                print("Repayment recorded. Outstanding:", money(balance))
+            else:
+                print("Invalid option.")
+        except (ValueError, PermissionError, KeyError) as error:
+            print("Error:", error)
+
+
+def staff_menu(app, user):
+    while True:
+        print("\nSTAFF MENU")
+        print("1 Review loan application (loan officer)")
+        print("2 Accrue monthly loan interest (cashier/admin)")
+        print("3 Record loan repayment (cashier)")
+        print("0 Logout")
+        choice = input("Select: ").strip()
+        try:
+            if choice == "0":
+                return
+            if choice == "1":
+                loan_id = input("Loan ID: ").strip()
+                decision = input("approve/reject: ").strip().lower()
+                loan = app.review_loan(loan_id, decision, user)
+                print("Loan status:", loan.status.value)
+            elif choice == "2":
+                loan_id = input("Loan ID: ").strip()
+                interest = app.accrue_loan_interest(loan_id, user)
+                print("Interest accrued:", money(interest))
+            elif choice == "3":
+                loan_id = input("Loan ID: ").strip()
+                amount = input("Repayment amount (UGX): ").strip()
+                balance = app.repay_loan(loan_id, amount, user)
+                print("Outstanding:", money(balance))
+            else:
+                print("Invalid option.")
+        except (ValueError, PermissionError, KeyError) as error:
+            print("Error:", error)
+
+
+def admin_menu(app, user):
+    while True:
+        print("\nADMIN MENU")
+        print("1 Review loan")
+        print("2 Disburse loan")
+        print("3 Accrue monthly interest")
+        print("4 Record loan repayment")
+        print("5 Unlock user")
+        print("6 Create employee account")
+        print("7 Deactivate customer")
+        print("0 Logout")
+        choice = input("Select: ").strip()
+        try:
+            if choice == "0":
+                return
+            if choice == "1":
+                loan = app.review_loan(
+                    input("Loan ID: ").strip(),
+                    input("approve/reject: ").strip().lower(), user
+                )
+                print("Loan status:", loan.status.value)
+            elif choice == "2":
+                loan = app.disburse_loan(input("Loan ID: ").strip(), user)
+                print("Loan disbursed. Principal outstanding:", money(loan.outstanding))
+            elif choice == "3":
+                interest = app.accrue_loan_interest(input("Loan ID: ").strip(), user)
+                print("Interest accrued:", money(interest))
+            elif choice == "4":
+                loan_id = input("Loan ID: ").strip()
+                amount = input("Repayment amount (UGX): ").strip()
+                print("Outstanding:", money(app.repay_loan(loan_id, amount, user)))
+            elif choice == "5":
+                app.unlock_user(input("Username to unlock: ").strip(), user)
+                print("User unlocked.")
+            elif choice == "6":
+                print("Roles: admin, loan_officer, cashier")
+                role = input("Role: ").strip().lower()
+                employee_id = input("Employee ID: ").strip()
+                name = input("Full name: ").strip()
+                phone = input("Phone: ").strip()
+                email = input("Email: ").strip()
+                employee_no = input("Employee number: ").strip()
+                username = input("Username: ").strip()
+                password = getpass("Temporary password (at least 8 characters): ")
+                classes = {"admin": Admin, "loan_officer": LoanOfficer, "cashier": Cashier}
+                if role not in classes:
+                    raise ValueError("Invalid employee role.")
+                employee = classes[role](employee_id, name, phone, email, employee_no)
+                app.create_employee_user(employee, username, password, creator=user)
+                print("Employee account created.")
+            elif choice == "7":
+                app.deactivate_customer(input("Customer ID: ").strip(), user)
+                print("Customer deactivated.")
+            else:
+                print("Invalid option.")
+        except (ValueError, PermissionError, KeyError) as error:
+            print("Error:", error)
         def repay(self, amount):
         amount = Decimal(str(amount)).quantize(CENT)
         if self.status != LoanStatus.ACTIVE:
